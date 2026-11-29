@@ -1,5 +1,6 @@
 import { AREAS, fmtAED, priceLabel, bedLabel, mortgage, filterListings } from './lib.js';
 import { CONFIG } from './config.js';
+import { planSVG } from './plan.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -12,33 +13,7 @@ export const listingsReady = fetch('data/listings.json').then((r) => {
   return r.json();
 });
 
-// Generated illustration per listing, so there are no stock photos. Towers for apartments, low houses otherwise.
-export function art(l) {
-  const h = l.hue;
-  const sky = `hsl(${h} 45% 82%)`, sky2 = `hsl(${(h + 30) % 360} 50% 92%)`;
-  const b1 = `hsl(${h} 22% 30%)`, b2 = `hsl(${h} 18% 44%)`, b3 = `hsl(${h} 14% 58%)`;
-  const seed = Number(l.id.replace(/\D/g, ''));
-  let shapes = '';
-  if (l.type === 'Apartment') {
-    for (let i = 0; i < 6; i++) {
-      const w = 40 + ((seed * (i + 3)) % 30), x = i * 58 + ((seed + i * 7) % 20), ht = 90 + ((seed * (i + 5) * 13) % 120);
-      shapes += `<rect x="${x}" y="${250 - ht}" width="${w}" height="${ht}" fill="${[b3, b2, b1][i % 3]}"/>`;
-    }
-    shapes += `<rect x="130" y="40" width="62" height="210" fill="${b1}"/>`;
-    for (let y = 56; y < 240; y += 16) shapes += `<rect x="140" y="${y}" width="42" height="5" fill="${sky2}" opacity=".35"/>`;
-  } else {
-    const roofs = l.type === 'Villa' ? 2 : 4;
-    for (let i = 0; i < roofs; i++) {
-      const w = 320 / roofs, x = 40 + i * w;
-      shapes += `<rect x="${x}" y="150" width="${w - 8}" height="100" fill="${i % 2 ? b2 : b1}"/>` +
-        `<path d="M${x - 6} 152 L${x + (w - 8) / 2} 112 L${x + w - 2} 152Z" fill="${b3}"/>` +
-        `<rect x="${x + w / 2 - 16}" y="200" width="20" height="50" fill="${sky2}" opacity=".5"/>`;
-    }
-    shapes += `<circle cx="20" cy="225" r="26" fill="hsl(${(h + 90) % 360} 30% 40%)"/><circle cx="385" cy="220" r="30" fill="hsl(${(h + 90) % 360} 30% 34%)"/>`;
-  }
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 250"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky}"/><stop offset="1" stop-color="${sky2}"/></linearGradient></defs><rect width="400" height="250" fill="url(#g)"/><circle cx="${300 - (seed % 5) * 30}" cy="70" r="26" fill="#fff" opacity=".7"/>${shapes}</svg>`;
-  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-}
+const listed = (d) => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 
 /* ---------- Listings, search and filters ---------- */
 const BUDGETS = {
@@ -56,13 +31,16 @@ function fillBudget() {
 }
 
 function card(l) {
-  return `<li class="card listing">
-    <img src="${art(l)}" alt="Illustration of a ${l.type.toLowerCase()} in ${esc(l.area)}" loading="lazy" decoding="async" width="400" height="250">
-    <div class="listing-body">
-      <span class="tag">${l.purpose === 'buy' ? 'For sale' : 'For rent'} · ${esc(l.area)}</span>
-      <p class="price">${fmtAED(l.price)}${l.purpose === 'rent' ? ' <small>a year</small>' : ''}</p>
+  return `<li class="sheet-card" data-id="${l.id}">
+    <div class="sc-plan">${planSVG(l)}</div>
+    <div class="sc-body">
+      <p class="sc-price"><span class="cnt" data-n="${l.price}">${fmtAED(l.price)}</span>${l.purpose === 'rent' ? ' <small>a year</small>' : ''}</p>
       <h3><button type="button" data-open="${l.id}">${esc(l.title)}</button></h3>
       <ul class="facts"><li>${bedLabel(l.beds)}</li><li>${l.baths} bath</li><li>${l.sqft.toLocaleString('en-US')} sq ft</li><li>${l.type}</li></ul>
+      <dl class="titleblock">
+        <div><dt>Ref</dt><dd>${l.id}</dd></div><div><dt>Area</dt><dd>${esc(l.area)}</dd></div>
+        <div><dt>Listed</dt><dd>${listed(l.added)}</dd></div><div><dt>Status</dt><dd>${l.purpose === 'buy' ? 'For sale' : 'For rent'}</dd></div>
+      </dl>
     </div>
   </li>`;
 }
@@ -71,6 +49,7 @@ function render() {
   const res = filterListings(all, state);
   $('#grid').innerHTML = res.map(card).join('');
   $('#empty').hidden = res.length > 0;
+  document.dispatchEvent(new CustomEvent('listings:render', { detail: { count: res.length } }));
   $('#count').textContent = `Showing ${res.length} of ${all.filter((l) => l.purpose === state.purpose).length} homes ${state.purpose === 'buy' ? 'for sale' : 'for rent'}${state.area ? ' in ' + state.area : ''}`;
 }
 
@@ -80,9 +59,9 @@ export function openListing(id) {
   const modal = $('#modal');
   $('#modal-body').innerHTML = `
     <button class="modal-close" type="button" aria-label="Close details">×</button>
-    <img src="${art(l)}" alt="Illustration of a ${l.type.toLowerCase()} in ${esc(l.area)}">
+    <div class="modal-plan">${planSVG(l, { big: true })}</div>
     <div class="modal-content">
-      <span class="tag">${l.purpose === 'buy' ? 'For sale' : 'For rent'} · Ref ${l.id}</span>
+      <p class="tag">${l.purpose === 'buy' ? 'For sale' : 'For rent'}, ref ${l.id}, listed ${listed(l.added)}</p>
       <h2 id="modal-title">${esc(l.title)}</h2>
       <p class="price">${priceLabel(l)}</p>
       <dl class="spec">
@@ -122,6 +101,11 @@ function calc() {
   $('#m-downamt').textContent = fmtAED(m.down);
   $('#m-interest').textContent = fmtAED(m.totalInterest);
   $('#m-dld').textContent = fmtAED(price * 0.04);
+  const tot = m.down + m.loan + m.totalInterest || 1;
+  document.documentElement.style.setProperty('--st-down', (m.down / tot).toFixed(4));
+  document.documentElement.style.setProperty('--st-loan', (m.loan / tot).toFixed(4));
+  document.documentElement.style.setProperty('--st-int', (m.totalInterest / tot).toFixed(4));
+  document.dispatchEvent(new CustomEvent('mortgage:calc', { detail: m }));
 }
 
 /* ---------- Booking form ---------- */
@@ -185,6 +169,7 @@ async function onBook(e) {
     (saved ? ' In this demo it is stored in your browser, open /admin.html to see it.' : '') +
     (hook ? (sent ? ' It was also sent to the webhook.' : ' The webhook did not respond, so it is saved here only.') : '');
   status.focus();
+  document.dispatchEvent(new CustomEvent('booking:sent'));
 }
 
 /* ---------- Wire up ---------- */
@@ -230,7 +215,7 @@ function init() {
   listingsReady.then((data) => {
     all = data;
     $('#b-listing').insertAdjacentHTML('beforeend', all.map((l) =>
-      `<option value="${l.id}">${l.id} · ${bedLabel(l.beds)}, ${esc(l.area)}, ${priceLabel(l)}</option>`).join(''));
+      `<option value="${l.id}">${l.id}, ${bedLabel(l.beds)}, ${esc(l.area)}, ${priceLabel(l)}</option>`).join(''));
     render();
   }).catch(() => {
     $('#count').textContent = 'Listings could not load. If you opened the file directly, run a local server (see README).';

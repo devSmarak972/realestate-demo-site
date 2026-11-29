@@ -48,7 +48,7 @@ function quick(options) {
 function miniList(items) {
   return '<div class="mini">' + items.map((l) => `<div class="mini-item">
     <strong>${bedLabel(l.beds)} ${l.type.toLowerCase()}, ${esc(l.area)}</strong>
-    <span>${priceLabel(l)} · ${l.sqft.toLocaleString('en-US')} sq ft · Ref ${l.id}</span>
+    <span>${priceLabel(l)}, ${l.sqft.toLocaleString('en-US')} sq ft, ref ${l.id}</span>
     <div class="row"><button class="btn btn-ghost btn-sm" type="button" data-chat-open="${l.id}">Details</button>
     <button class="btn btn-ink btn-sm" type="button" data-chat-book="${l.id}">Book viewing</button></div>
   </div>`).join('') + '</div>';

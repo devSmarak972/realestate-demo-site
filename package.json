@@ -3,6 +3,6 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node tests/lib.test.js"
+    "test": "node tests/lib.test.js && node tests/plan.test.js"
   }
 }
