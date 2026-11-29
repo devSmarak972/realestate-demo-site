@@ -1,0 +1,8 @@
+{
+  "name": "realestate-demo-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/lib.test.js"
+  }
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "id": "HK-101", "title": "Two bed on the 24th floor with a full marina view",
+    "area": "Dubai Marina", "purpose": "buy", "type": "Apartment",
+    "price": 2350000, "beds": 2, "baths": 2, "sqft": 1280, "added": "2026-11-24", "hue": 196,
+    "features": ["Marina view", "Balcony", "Covered parking", "Gym and pool", "Vacant on transfer"],
+    "description": "Corner unit with windows on two sides. The kitchen was refitted in 2025. Five minutes on foot to the tram and the marina walk. Service charge is AED 19 per sq ft per year."
+  },
+  {
+    "id": "HK-102", "title": "One bed near the tram, unfurnished",
+    "area": "Dubai Marina", "purpose": "rent", "type": "Apartment",
+    "price": 98000, "beds": 1, "baths": 1, "sqft": 820, "added": "2026-11-20", "hue": 205,
+    "features": ["Unfurnished", "Built-in wardrobes", "Pool", "4 cheques accepted"],
+    "description": "Quiet side of the building, facing the inner courtyard. Chiller is included in the rent. Available from 1 January."
+  },
+  {
+    "id": "HK-103", "title": "Two bed with study, partial sea view",
+    "area": "Dubai Marina", "purpose": "rent", "type": "Apartment",
+    "price": 145000, "beds": 2, "baths": 3, "sqft": 1150, "added": "2026-11-27", "hue": 188,
+    "features": ["Partial sea view", "Study room", "Maid's room", "Chiller free", "Pets allowed"],
+    "description": "The study fits a desk and a sofa bed. Both bedrooms have their own bathroom, plus a guest WC. Landlord is open to 2 cheques."
+  },
+  {
+    "id": "HK-104", "title": "One bed with a direct view of the fountain",
+    "area": "Downtown Dubai", "purpose": "buy", "type": "Apartment",
+    "price": 1850000, "beds": 1, "baths": 2, "sqft": 860, "added": "2026-11-15", "hue": 24,
+    "features": ["Fountain view", "High floor", "Furnished", "Rented until March 2027"],
+    "description": "Currently rented at AED 125,000 a year, so it suits an investor. Sold with furniture. Mall access through the covered walkway."
+  },
+  {
+    "id": "HK-105", "title": "Three bed family apartment by the boulevard",
+    "area": "Downtown Dubai", "purpose": "rent", "type": "Apartment",
+    "price": 320000, "beds": 3, "baths": 4, "sqft": 1900, "added": "2026-11-10", "hue": 32,
+    "features": ["Boulevard view", "Two parking spaces", "Kids' play area", "Storage room"],
+    "description": "Large living room with a long balcony over the boulevard. Two schools within a 10 minute drive. Unfurnished with white goods."
+  },
+  {
+    "id": "HK-106", "title": "Studio with a good layout, ready to rent out",
+    "area": "Jumeirah Village Circle", "purpose": "buy", "type": "Apartment",
+    "price": 620000, "beds": 0, "baths": 1, "sqft": 420, "added": "2026-11-26", "hue": 148,
+    "features": ["New building", "Balcony", "Pool", "Expected rent AED 48,000"],
+    "description": "Handed over in 2025. Separate kitchen area, which is rare for a studio in this price range. Low service charge at AED 13 per sq ft."
+  },
+  {
+    "id": "HK-107", "title": "Three bed townhouse with a small garden",
+    "area": "Jumeirah Village Circle", "purpose": "rent", "type": "Townhouse",
+    "price": 135000, "beds": 3, "baths": 4, "sqft": 2100, "added": "2026-11-05", "hue": 132,
+    "features": ["Private garden", "Maid's room", "Two parking spaces", "Community pool"],
+    "description": "End unit on a quiet street. Garden is around 300 sq ft with artificial grass. Ten minutes to Al Khail Road."
+  },
+  {
+    "id": "HK-108", "title": "Two bed with a canal view, high floor",
+    "area": "Business Bay", "purpose": "buy", "type": "Apartment",
+    "price": 1950000, "beds": 2, "baths": 2, "sqft": 1240, "added": "2026-11-18", "hue": 214,
+    "features": ["Canal view", "High floor", "Gym", "Walk to metro"],
+    "description": "Open kitchen and a living room facing the water canal. Eight minutes on foot to the metro. Owner occupied, vacant 30 days after transfer."
+  },
+  {
+    "id": "HK-109", "title": "Four bed villa backing onto the park",
+    "area": "Arabian Ranches", "purpose": "buy", "type": "Villa",
+    "price": 5400000, "beds": 4, "baths": 5, "sqft": 3600, "added": "2026-10-30", "hue": 38,
+    "features": ["Backs onto park", "Private pool", "Maid's room", "Upgraded kitchen"],
+    "description": "Single row villa with no neighbours behind. Pool added in 2023. Walking distance to the community school and the shops."
+  },
+  {
+    "id": "HK-110", "title": "Three bed on the shoreline with beach access",
+    "area": "Palm Jumeirah", "purpose": "buy", "type": "Apartment",
+    "price": 7900000, "beds": 3, "baths": 4, "sqft": 2450, "added": "2026-11-12", "hue": 186,
+    "features": ["Beach access", "Sea view", "Two parking spaces", "Concierge"],
+    "description": "Full sea view from the living room and the main bedroom. Residents' beach club included in the service charge."
+  },
+  {
+    "id": "HK-111", "title": "Four bed villa next to the golf course",
+    "area": "Dubai Hills Estate", "purpose": "rent", "type": "Villa",
+    "price": 420000, "beds": 4, "baths": 5, "sqft": 3900, "added": "2026-11-22", "hue": 96,
+    "features": ["Golf view", "Private garden", "Maid's room", "Driver's room"],
+    "description": "Detached villa facing the course. Garden landscaped and maintained by the landlord. Available now, 1 to 4 cheques."
+  },
+  {
+    "id": "HK-112", "title": "Furnished studio, bills option available",
+    "area": "Business Bay", "purpose": "rent", "type": "Apartment",
+    "price": 68000, "beds": 0, "baths": 1, "sqft": 480, "added": "2026-11-28", "hue": 226,
+    "features": ["Furnished", "Monthly option", "Gym", "Walk to metro"],
+    "description": "Move in with a suitcase. Monthly payment is possible for a higher rate. Internet and DEWA can be added for AED 900 a month."
+  }
+]

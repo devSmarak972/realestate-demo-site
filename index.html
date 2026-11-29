@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harbor &amp; Key Properties | Dubai homes to buy and rent</title>
+  <meta name="description" content="Demo site. Twelve fictional Dubai listings with search, a mortgage calculator, viewing bookings and an automated assistant.">
+  <meta name="theme-color" content="#15201f">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2315201f'/%3E%3Ccircle cx='12' cy='16' r='5' fill='none' stroke='%23c99a5b' stroke-width='2.5'/%3E%3Cpath d='M17 16h9m-3 0v4' stroke='%23c99a5b' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+  <script type="module" src="js/chat.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="Harbor and Key Properties, home">
+        <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><circle cx="12" cy="16" r="5.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M17.5 16H27m-3.5 0v4.5M27 16v3" stroke="currentColor" stroke-width="2.2" fill="none"/></svg>
+        <span>Harbor <em>&amp;</em> Key</span>
+      </a>
+      <nav aria-label="Main">
+        <ul class="nav">
+          <li><a href="#listings">Listings</a></li>
+          <li><a href="#mortgage">Mortgage</a></li>
+          <li><a href="#book" class="nav-cta">Book a viewing</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <svg class="skyline" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path d="M0 220V170h60v-30h40v30h30V120h50v100M180 220V90h18V60h10v30h18v130M226 220V140h70v80M296 220V100l35-20 35 20v120M366 220V150h50v-40h30v110M446 220V60l12-40 12 40v160M470 220V130h60v90M530 220V80h40v-20h20v20h40v140M630 220V160h80v60M710 220V110h30V70h20v40h30v110M790 220V150h60v70M850 220V40l20-30 20 30v180M890 220V120h70v100M960 220V160h40v-30h40v90M1040 220V100h50v120M1090 220V150h110v70"/>
+        <path class="water" d="M0 212c40-6 80 6 120 0s80-6 120 0 80 6 120 0 80-6 120 0 80 6 120 0 80-6 120 0 80 6 120 0 80-6 120 0 80 6 120 0 80-6 120 0"/>
+      </svg>
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Dubai property, buy and rent</p>
+        <h1 id="hero-title">Twelve homes we have seen in person, and can show you this week.</h1>
+        <p class="lede">Every listing below has a real floor plan, a known service charge and a date it became available. Search by area and budget, then pick a viewing slot.</p>
+
+        <form class="search" id="search" role="search" aria-label="Search listings">
+          <fieldset class="seg">
+            <legend class="sr-only">Buy or rent</legend>
+            <input type="radio" name="purpose" id="p-buy" value="buy" checked><label for="p-buy">Buy</label>
+            <input type="radio" name="purpose" id="p-rent" value="rent"><label for="p-rent">Rent</label>
+          </fieldset>
+          <div class="field">
+            <label for="s-area">Area</label>
+            <select id="s-area" name="area"><option value="">All areas</option></select>
+          </div>
+          <div class="field">
+            <label for="s-budget">Budget up to</label>
+            <select id="s-budget" name="maxPrice"></select>
+          </div>
+          <button class="btn btn-brass" type="submit">Show homes</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="listings" aria-labelledby="listings-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="listings-title">Listings</h2>
+          <p class="count" id="count" aria-live="polite"></p>
+        </div>
+
+        <form class="toolbar" id="toolbar" aria-label="Refine listings">
+          <div class="field">
+            <label for="f-beds">Bedrooms</label>
+            <select id="f-beds" name="beds">
+              <option value="">Any</option><option value="0">Studio</option><option value="1">1</option>
+              <option value="2">2</option><option value="3">3</option><option value="4">4 or more</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-type">Type</label>
+            <select id="f-type" name="type">
+              <option value="">Any</option><option>Apartment</option><option>Townhouse</option><option>Villa</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="f-sort">Sort by</label>
+            <select id="f-sort" name="sort">
+              <option value="newest">Newest first</option><option value="price-asc">Price, low to high</option>
+              <option value="price-desc">Price, high to low</option><option value="size">Largest first</option>
+            </select>
+          </div>
+          <button class="btn btn-ghost" type="button" id="clear-filters">Clear filters</button>
+        </form>
+
+        <ul class="grid" id="grid" aria-label="Matching homes"></ul>
+        <div class="empty" id="empty" hidden>
+          <p>Nothing matches those filters right now.</p>
+          <p>Try a higher budget or another area, or <a href="#book">tell us what you need</a> and we will look for you.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="mortgage" aria-labelledby="mortgage-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="mortgage-title">What would the monthly payment be?</h2>
+          <p class="muted">A rough figure using a standard repayment mortgage. UAE banks usually ask for at least 20% down from expatriate buyers on a first home under AED 5 million. Your bank will confirm the real rate.</p>
+          <form class="calc" id="calc">
+            <div class="field">
+              <label for="m-price">Property price (AED)</label>
+              <input id="m-price" name="price" type="number" inputmode="numeric" min="100000" step="10000" value="2000000" required>
+            </div>
+            <div class="field">
+              <label for="m-down">Down payment: <output id="m-down-out" for="m-down">20%</output></label>
+              <input id="m-down" name="down" type="range" min="20" max="80" step="5" value="20">
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="m-rate">Interest rate (%)</label>
+                <input id="m-rate" name="rate" type="number" inputmode="decimal" min="0" max="20" step="0.05" value="4.5" required>
+              </div>
+              <div class="field">
+                <label for="m-years">Term (years)</label>
+                <input id="m-years" name="years" type="number" inputmode="numeric" min="1" max="25" step="1" value="25" required>
+              </div>
+            </div>
+          </form>
+        </div>
+        <div class="result" aria-live="polite">
+          <p class="result-label">Monthly payment</p>
+          <p class="result-big" id="m-monthly">AED 0</p>
+          <dl class="result-list">
+            <div><dt>Loan amount</dt><dd id="m-loan"></dd></div>
+            <div><dt>Down payment</dt><dd id="m-downamt"></dd></div>
+            <div><dt>Total interest</dt><dd id="m-interest"></dd></div>
+            <div><dt>Land Department fee (4%)</dt><dd id="m-dld"></dd></div>
+          </dl>
+          <p class="fine">Excludes agency fee, bank arrangement fee and valuation. Rates change, this is not an offer of credit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="book" aria-labelledby="book-title">
+      <div class="wrap split">
+        <div>
+          <h2 id="book-title">Book a viewing</h2>
+          <p class="muted">Pick a home and a time. We confirm by WhatsApp or phone within two working hours, Saturday to Thursday, 9am to 7pm.</p>
+          <ul class="ticks">
+            <li>Viewings take about 30 minutes</li>
+            <li>Bring your Emirates ID or passport for building access</li>
+            <li>Can't make it in person? Ask for a video walkthrough in the notes</li>
+          </ul>
+        </div>
+        <form class="card form" id="booking" novalidate>
+          <div class="field">
+            <label for="b-listing">Property</label>
+            <select id="b-listing" name="listing" required aria-describedby="e-listing">
+              <option value="">Choose a property</option>
+            </select>
+            <p class="err" id="e-listing"></p>
+          </div>
+          <div class="field">
+            <label for="b-name">Full name</label>
+            <input id="b-name" name="name" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="e-name">
+            <p class="err" id="e-name"></p>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="b-phone">Mobile number</label>
+              <input id="b-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+971 50 123 4567" required aria-describedby="e-phone">
+              <p class="err" id="e-phone"></p>
+            </div>
+            <div class="field">
+              <label for="b-email">Email <span class="opt">(optional)</span></label>
+              <input id="b-email" name="email" type="email" autocomplete="email" maxlength="120" aria-describedby="e-email">
+              <p class="err" id="e-email"></p>
+            </div>
+          </div>
+          <div class="row2">
+            <div class="field">
+              <label for="b-date">Preferred date</label>
+              <input id="b-date" name="date" type="date" required aria-describedby="e-date">
+              <p class="err" id="e-date"></p>
+            </div>
+            <div class="field">
+              <label for="b-time">Time</label>
+              <select id="b-time" name="time" required aria-describedby="e-time">
+                <option value="">Choose a time</option>
+                <option>Morning, 9am to 12pm</option><option>Afternoon, 12pm to 4pm</option><option>Evening, 4pm to 7pm</option>
+              </select>
+              <p class="err" id="e-time"></p>
+            </div>
+          </div>
+          <div class="field">
+            <label for="b-notes">Notes <span class="opt">(optional)</span></label>
+            <textarea id="b-notes" name="notes" rows="3" maxlength="600"></textarea>
+          </div>
+          <div class="check">
+            <input id="b-consent" name="consent" type="checkbox" required aria-describedby="e-consent">
+            <label for="b-consent">You can contact me about this viewing by phone or WhatsApp.</label>
+          </div>
+          <p class="err" id="e-consent"></p>
+          <button class="btn btn-ink" type="submit">Request viewing</button>
+          <p class="form-status" id="b-status" role="status" tabindex="-1"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div>
+        <p class="brand brand-foot">Harbor <em>&amp;</em> Key</p>
+        <p class="muted-inv">Office 1204, Marina Plaza (fictional address)<br>Saturday to Thursday, 9am to 7pm</p>
+      </div>
+      <p class="demo-note">Demo site built by Smarak Kanjilal. Fictional agency and listings.</p>
+    </div>
+  </footer>
+
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <div class="modal-body" id="modal-body"></div>
+  </dialog>
+
+  <a class="wa" id="wa" href="#" target="_blank" rel="noopener" aria-label="Message us on WhatsApp (opens in a new tab)">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>WhatsApp</span>
+  </a>
+</body>
+</html>

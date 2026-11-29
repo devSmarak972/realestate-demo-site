@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Leads inbox | Harbor &amp; Key (demo)</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .admin { padding: 32px 0 64px; }
+    .note { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; font-size: .92rem; }
+    .table-wrap { overflow-x: auto; background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); margin-top: 16px; }
+    table { border-collapse: collapse; width: 100%; font-size: .9rem; min-width: 760px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--paper-2); vertical-align: top; }
+    th { font-weight: 600; background: var(--paper); position: sticky; top: 0; }
+    td select { min-height: 34px; padding: 4px 28px 4px 8px; font-size: .85rem; }
+    .bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin-top: 20px; }
+    .bar .field { flex: 1 1 280px; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-row">
+      <a class="brand" href="index.html"><span>Harbor <em>&amp;</em> Key</span></a>
+      <a class="nav-cta" style="color:var(--paper);padding:8px 10px;border-radius:6px;text-decoration:none" href="index.html">Back to site</a>
+    </div>
+  </header>
+  <main class="admin wrap">
+    <h1>Leads inbox</h1>
+    <p class="note">Demo only. Viewing requests from the form are stored in this browser (localStorage), so you only see leads made on this device. In a real setup the same data goes to a webhook, for example an n8n workflow that adds it to a CRM and sends a WhatsApp alert.</p>
+
+    <form class="bar" id="hook-form">
+      <div class="field">
+        <label for="hook">Webhook URL (n8n or similar)</label>
+        <input id="hook" type="url" placeholder="https://your-n8n.example.com/webhook/viewing-request">
+      </div>
+      <button class="btn btn-ink" type="submit">Save webhook</button>
+      <button class="btn btn-ghost" type="button" id="test-hook">Send test lead</button>
+    </form>
+    <p class="form-status" id="hook-status" role="status"></p>
+
+    <div class="section-head" style="margin-top:24px">
+      <h2 style="font-size:1.4rem;margin:0">Viewing requests <span class="count" id="n"></span></h2>
+      <div class="bar" style="margin:0">
+        <button class="btn btn-ghost btn-sm" type="button" id="csv">Export CSV</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="clear">Delete all</button>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Viewing requests, newest first</caption>
+        <thead><tr><th scope="col">Received</th><th scope="col">Name</th><th scope="col">Contact</th><th scope="col">Property</th><th scope="col">Viewing</th><th scope="col">Notes</th><th scope="col">Status</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </main>
+  <footer class="site-footer" style="padding-bottom:40px">
+    <div class="wrap"><p class="demo-note">Demo site built by Smarak Kanjilal. Fictional agency and listings.</p></div>
+  </footer>
+
+  <script type="module">
+    import { LEADS_KEY, WEBHOOK_KEY, webhookUrl } from './js/app.js';
+    const $ = (s) => document.querySelector(s);
+    const read = () => { try { return JSON.parse(localStorage.getItem(LEADS_KEY) || '[]'); } catch { return []; } };
+    const write = (l) => { try { localStorage.setItem(LEADS_KEY, JSON.stringify(l)); } catch {} };
+    const td = (text) => { const c = document.createElement('td'); c.textContent = text; return c; };
+
+    function render() {
+      const leads = read(), body = $('#rows');
+      body.replaceChildren();
+      $('#n').textContent = `(${leads.length})`;
+      if (!leads.length) {
+        const tr = document.createElement('tr'), c = td('No leads yet. Submit the booking form on the main page, then come back here.');
+        c.colSpan = 7; tr.append(c); body.append(tr); return;
+      }
+      leads.forEach((l, i) => {
+        const tr = document.createElement('tr');
+        const sel = document.createElement('select');
+        sel.setAttribute('aria-label', 'Status for ' + l.name);
+        ['new', 'contacted', 'viewing booked', 'closed'].forEach((s) => sel.add(new Option(s, s, false, s === l.status)));
+        sel.addEventListener('change', () => { const all = read(); all[i].status = sel.value; write(all); });
+        const status = document.createElement('td'); status.append(sel);
+        tr.append(
+          td(new Date(l.createdAt).toLocaleString()), td(l.name),
+          td([l.phone, l.email].filter(Boolean).join('\n')),
+          td(`${l.listingId} ${l.listingTitle}`), td(`${l.date}, ${l.time}`), td(l.notes || ''), status
+        );
+        tr.querySelectorAll('td').forEach((c) => (c.style.whiteSpace = 'pre-line'));
+        body.append(tr);
+      });
+    }
+
+    $('#hook').value = webhookUrl() || '';
+    $('#hook-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = $('#hook').value.trim();
+      if (v && !/^https:\/\//.test(v)) { $('#hook-status').textContent = 'Use an https URL.'; return; }
+      try { v ? localStorage.setItem(WEBHOOK_KEY, v) : localStorage.removeItem(WEBHOOK_KEY); } catch {}
+      $('#hook-status').textContent = v ? 'Saved. New viewing requests from this browser are sent there too.' : 'Webhook removed.';
+    });
+    $('#test-hook').addEventListener('click', async () => {
+      const url = webhookUrl();
+      if (!url) { $('#hook-status').textContent = 'Save a webhook URL first.'; return; }
+      try {
+        const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id: 'test', createdAt: new Date().toISOString(), source: 'admin-test', name: 'Test Lead', phone: '+971500000000', listingId: 'HK-101', date: '2026-12-01', time: 'Morning, 9am to 12pm', status: 'new' }) });
+        $('#hook-status').textContent = r.ok ? 'Test lead sent. Check the n8n execution log.' : 'Webhook answered with status ' + r.status + '.';
+      } catch { $('#hook-status').textContent = 'Could not reach the webhook. Check the URL and that CORS allows this site.'; }
+    });
+    $('#csv').addEventListener('click', () => {
+      const leads = read(), cols = ['createdAt', 'name', 'phone', 'email', 'listingId', 'listingTitle', 'date', 'time', 'notes', 'status'];
+      // Quote every cell and neutralise leading = + - @ so the file is safe to open in a spreadsheet
+      const cell = (v) => '"' + String(v ?? '').replace(/^[=+\-@]/, "'$&").replace(/"/g, '""') + '"';
+      const csv = [cols.join(','), ...leads.map((l) => cols.map((c) => cell(l[c])).join(','))].join('\n');
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([csv], { type: 'text/csv' })), download: 'leads.csv' });
+      a.click(); URL.revokeObjectURL(a.href);
+    });
+    $('#clear').addEventListener('click', () => { if (confirm('Delete all leads stored in this browser?')) { write([]); render(); } });
+    window.addEventListener('storage', render);
+    render();
+  </script>
+</body>
+</html>
