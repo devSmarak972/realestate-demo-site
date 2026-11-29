@@ -1,5 +1,12 @@
 # Harbor & Key Properties (demo site)
 
+**Live demo:** https://devsmarak972.github.io/realestate-demo-site/
+
+![Desktop view](docs/desktop.png)
+
+<img src="docs/mobile.png" alt="Mobile view" width="260">
+
+
 A demo website for a fictional Dubai real estate agency. Built by Smarak Kanjilal to show small business owners what a site with lead capture and an automated assistant looks like.
 
 The agency, its address, its phone number and all listings are made up. Every image is a generated illustration. No stock photos, no real brands.
@@ -98,3 +105,12 @@ All paths are relative, so it works from a subfolder. The `.nojekyll` file tells
 ## License
 
 MIT. See `LICENSE`.
+
+## About the author
+
+I'm Smarak Kanjilal, an ML and CUDA engineer (M.Tech CSE, IIT Kharagpur, former Applied Scientist intern at Amazon). I build GPU kernels, LLM systems and AI automation for clients, and this repo is one of my public demos.
+
+- Freelancer: https://www.freelancer.com/u/smarakkanjilal
+- Fiverr: https://www.fiverr.com/smarakkanjilal
+- LinkedIn: https://www.linkedin.com/in/smarak-kanjilal-105474222/
+- GitHub: https://github.com/devSmarak972
