@@ -379,6 +379,85 @@ function run() {
     $$('.magnetic, .modal .btn', modal).forEach(magnetic);
   }).observe(modal, { attributes: true, attributeFilter: ['open'] });
 
+  /* ---------- Always moving: nothing on the page sits still while you scroll ---------- */
+
+  // Hero life: clouds drift, a boat and an abra cross the marina, gulls fly, windows flicker
+  const tower = $('.tower');
+  tower.querySelector('.layer-back').insertAdjacentHTML('beforebegin',
+    '<g class="clouds">' + [[60, 140, 1], [330, 90, 0.8], [470, 210, 1.2], [180, 260, 0.7]].map(([x, y, s]) =>
+      `<g class="cloud" transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="0" rx="46" ry="14"/><ellipse cx="-22" cy="-8" rx="22" ry="14"/><ellipse cx="16" cy="-12" rx="26" ry="18"/></g>`).join('') + '</g>' +
+    '<g class="gulls">' + [0, 1, 2].map((i) => `<path class="gull" d="M${i * 26} ${i * 9}q7-8 14 0q7-8 14 0"/>`).join('') + '</g>');
+  tower.querySelector('.water').insertAdjacentHTML('beforeend',
+    '<g class="boat"><path d="M0 808h70l-12 14H10z"/><rect x="22" y="790" width="26" height="18"/><path d="M35 790v-18" stroke-width="2"/></g>' +
+    '<g class="abra"><path d="M0 836h46l-8 9H6z"/><rect x="10" y="826" width="26" height="10"/></g>');
+  gsap.to('.cloud', { x: '+=140', duration: (i) => 40 + i * 12, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  gsap.fromTo('.gulls', { x: -120, y: 260 }, { x: 680, y: 120, duration: 16, repeat: -1, ease: 'none' });
+  gsap.to('.gull', { scaleY: 0.4, transformOrigin: '50% 100%', duration: 0.35, repeat: -1, yoyo: true, stagger: 0.12, ease: 'sine.inOut' });
+  gsap.fromTo('.boat', { x: -90 }, { x: 640, duration: 26, repeat: -1, ease: 'none' });
+  gsap.fromTo('.boat', { y: -2 }, { y: 2, duration: 1.4, repeat: -1, yoyo: true, ease: 'sine.inOut' });
+  gsap.fromTo('.abra', { x: 640 }, { x: -60, duration: 19, repeat: -1, ease: 'none' });
+  const flicker = () => {
+    const w = gsap.utils.random($$('.layer-tower .glass rect'));
+    gsap.fromTo(w, { opacity: 0.25 }, { opacity: 1, duration: 0.6, ease: 'steps(3)' });
+    gsap.delayedCall(gsap.utils.random(0.15, 0.6), flicker);
+  };
+  flicker();
+
+  // Paragraphs light up word by word, tied to scroll position
+  $$('.muted, .fine, .foot-addr, .demo-note').forEach((p) => {
+    const s = new SplitText(p, { type: 'words' });
+    gsap.fromTo(s.words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 88%', end: 'bottom 45%', scrub: true } });
+  });
+
+  // Every content block leans with scroll speed
+  const leaners = $$('.section-head, .toolbar, .split > *, .footer-row, .marquee');
+  const lean = leaners.map((el) => gsap.quickTo(el, 'skewY', { duration: 0.5, ease: 'power3' }));
+  ScrollTrigger.create({ start: 0, end: 'max', onUpdate: (st) => { const k = gsap.utils.clamp(-3.5, 3.5, st.getVelocity() / -500); lean.forEach((f) => f(k)); } });
+
+  // Depth inside each section, scrubbed
+  const par = (sel, from, to, trig) => gsap.fromTo(sel, from, { ...to, ease: 'none', scrollTrigger: { trigger: trig || sel, start: 'top bottom', end: 'bottom top', scrub: true } });
+  par('.section-head h2', { y: 70 }, { y: -50 }, '.listings');
+  par('.toolbar', { x: 60 }, { x: -20 }, '.listings');
+  par('#mortgage-title', { y: 90 }, { y: -90 }, '.mortgage');
+  par('.result-big', { scale: 0.82, x: 40 }, { scale: 1.06, x: -10 }, '.mortgage');
+  par('.stack', { scaleX: 0.7, transformOrigin: '0 50%' }, { scaleX: 1 }, '.mortgage');
+  par('.book-copy', { y: 80 }, { y: -80 }, '.book');
+  par('.sheet', { rotate: 2.5, y: 60 }, { rotate: -1.5, y: -40 }, '.book');
+  par('.step-n', { rotate: -90 }, { rotate: 270 }, '.book');
+  par('.wordmark', { xPercent: 8 }, { xPercent: -6 }, '.site-footer');
+  // Drafting grid behind listings and booking slides as you scroll
+  ['.listings', '.book'].forEach((s) => gsap.fromTo(s, { backgroundPosition: '0px 0px' }, { backgroundPosition: '0px -360px', ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: true } }));
+
+  // Sheets in the rail swing as they travel across the screen
+  railMM.add('(min-width: 861px)', () => {
+    const swing = () => $$('.sheet-card').forEach((card) => {
+      if (card.dataset.swing || !railTween) return;
+      card.dataset.swing = '1';
+      gsap.fromTo(card, { rotate: 3, y: 30 }, { rotate: -3, y: -30, ease: 'none', scrollTrigger: { trigger: card, containerAnimation: railTween, start: 'left right', end: 'right left', scrub: true } });
+    });
+    swing();
+    document.addEventListener('listings:render', swing);
+    return () => document.removeEventListener('listings:render', swing);
+  });
+
+  // Links and buttons scramble their letters on hover, like a departures board
+  const GLYPHS = 'ABCDEFGHJKLMNPRSTUVWXYZ0123456789';
+  function scramble(el) {
+    if (el.dataset.scr || el.children.length) return;
+    el.dataset.scr = '1';
+    const text = el.textContent;
+    el.addEventListener('pointerenter', () => {
+      let f = 0;
+      const id = setInterval(() => {
+        el.textContent = [...text].map((c, i) => (c === ' ' || i < f / 2 ? c : GLYPHS[(Math.random() * GLYPHS.length) | 0])).join('');
+        if (++f > text.length * 2) { clearInterval(id); el.textContent = text; }
+      }, 22);
+    });
+  }
+  const scrambleAll = () => $$('.ul-link, .btn, .quick button').forEach(scramble);
+  scrambleAll();
+  setTimeout(scrambleAll, 600);
+
   // Chat toggle is added by chat.js, and fonts change line breaks: re-measure once both settle
   setTimeout(magAll, 500);
   document.fonts?.ready.then(() => ScrollTrigger.refresh());

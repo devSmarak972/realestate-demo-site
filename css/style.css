@@ -351,3 +351,13 @@ input[type=range] { accent-color: var(--sun); border: 0; background: none; paddi
 .still .hero-art, html:not(.js) .hero-art { bottom: auto; height: 100svh; }
 .still .hero-plan, html:not(.js) .hero-plan { background: var(--white); max-width: none; padding: 64px max(24px, calc((100vw - 1240px) / 2 + 24px)); }
 .still .scroll-hint, html:not(.js) .scroll-hint { display: none; }
+
+/* Hero life and moving drafting grids */
+.cloud ellipse { fill: #ffffff; opacity: .75; }
+.gull { fill: none; stroke: var(--gulf); stroke-width: 2; stroke-linecap: round; }
+.boat path, .boat rect { fill: var(--white); stroke: var(--gulf); stroke-width: 1.5; }
+.abra path, .abra rect { fill: var(--sun); stroke: var(--gulf); stroke-width: 1.5; }
+.listings, .book { background-image: linear-gradient(rgba(19, 39, 43, .06) 1px, transparent 1px), linear-gradient(90deg, rgba(19, 39, 43, .06) 1px, transparent 1px); background-size: 40px 40px; }
+.js:not(.still) .mq-track i { animation: spin 6s linear infinite; }
+@keyframes spin { to { transform: rotate(405deg); } }
+.still .clouds, .still .gulls, .still .boat, .still .abra { display: none; }
