@@ -355,7 +355,7 @@ function run() {
 
   /* ---------- Booking ---------- */
   gsap.from('.steps li', { x: -80, opacity: 0, stagger: 0.15, duration: 0.8, ease: 'expo.out', scrollTrigger: { trigger: '.steps', start: 'top 85%' } });
-  gsap.from('.step-n', { rotate: -180, scale: 0, stagger: 0.15, duration: 0.8, ease: 'back.out(2)', scrollTrigger: { trigger: '.steps', start: 'top 85%' } });
+  gsap.from('.step-n', { scale: 0, stagger: 0.15, duration: 0.8, ease: 'back.out(2)', scrollTrigger: { trigger: '.steps', start: 'top 85%' } });
   gsap.fromTo('.sheet', { clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0% 0)', ease: 'none', scrollTrigger: { trigger: '.sheet', start: 'top 90%', end: 'top 40%', scrub: 1 } });
   gsap.from('.sheet .field, .sheet .check, .sheet .btn', { clipPath: 'inset(0 100% 0 0)', stagger: 0.06, duration: 0.7, ease: 'power3.inOut', scrollTrigger: { trigger: '.sheet', start: 'top 60%' } });
   document.addEventListener('booking:sent', () => gsap.fromTo('.sheet', { x: -8 }, { x: 0, duration: 0.6, ease: 'elastic.out(1.2, .3)' }));
@@ -406,7 +406,7 @@ function run() {
   // Paragraphs light up word by word, tied to scroll position
   $$('.muted, .fine, .foot-addr, .demo-note').forEach((p) => {
     const s = new SplitText(p, { type: 'words' });
-    gsap.fromTo(s.words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: p, start: 'top 88%', end: 'bottom 45%', scrub: true } });
+    gsap.fromTo(s.words, { opacity: 0.14 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: p, start: 'clamp(top 88%)', end: 'clamp(bottom 60%)', scrub: true } });
   });
 
   // Every content block leans with scroll speed
@@ -423,7 +423,7 @@ function run() {
   par('.stack', { scaleX: 0.7, transformOrigin: '0 50%' }, { scaleX: 1 }, '.mortgage');
   par('.book-copy', { y: 80 }, { y: -80 }, '.book');
   par('.sheet', { rotate: 2.5, y: 60 }, { rotate: -1.5, y: -40 }, '.book');
-  par('.step-n', { rotate: -90 }, { rotate: 270 }, '.book');
+  gsap.fromTo('.step-n', { rotate: -360 }, { rotate: 0, ease: 'none', scrollTrigger: { trigger: '.steps', start: 'top bottom', end: 'top 55%', scrub: true } });
   par('.wordmark', { xPercent: 8 }, { xPercent: -6 }, '.site-footer');
   // Drafting grid behind listings and booking slides as you scroll
   ['.listings', '.book'].forEach((s) => gsap.fromTo(s, { backgroundPosition: '0px 0px' }, { backgroundPosition: '0px -360px', ease: 'none', scrollTrigger: { trigger: s, start: 'top bottom', end: 'bottom top', scrub: true } }));
