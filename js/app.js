@@ -165,9 +165,11 @@ async function onBook(e) {
   form.reset();
   form.querySelectorAll('[aria-invalid]').forEach((el) => el.setAttribute('aria-invalid', 'false'));
   status.className = 'form-status ok';
-  status.textContent = `Thanks ${lead.name.split(' ')[0]}. Your request for ${lead.date} is in.` +
-    (saved ? ' In this demo it is stored in your browser, open /admin.html to see it.' : '') +
-    (hook ? (sent ? ' It was also sent to the webhook.' : ' The webhook did not respond, so it is saved here only.') : '');
+  status.textContent = `Thanks ${lead.name.split(' ')[0]}. ` + (sent
+    ? `Your request for ${lead.date} is with us.`
+    : saved
+      ? `Your request for ${lead.date} is saved on this device. Online booking is not switched on yet, so it has not been sent.`
+      : 'Online booking is not switched on yet, and your browser blocked saving, so this request was not kept.');
   status.focus();
   document.dispatchEvent(new CustomEvent('booking:sent'));
 }

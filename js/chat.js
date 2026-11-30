@@ -101,7 +101,7 @@ function book(text) {
 
 async function askAI(text) {
   const { endpoint, model, apiKey } = CONFIG.ai;
-  const system = `You are the website assistant for Harbor & Key Properties, a fictional Dubai agency on a demo site. ${DISCLOSURE} Never claim or imply to be human. Only discuss these listings and how to book a viewing through the form on the page. Use plain short sentences. Listings JSON: ${JSON.stringify(listings)}`;
+  const system = `You are the website assistant for Harbor & Key Properties in Dubai. ${DISCLOSURE} Never claim or imply to be human. Only discuss these listings and how to book a viewing through the form on the page. Use plain short sentences. Listings JSON: ${JSON.stringify(listings)}`;
   const r = await fetch(endpoint, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...(apiKey ? { Authorization: 'Bearer ' + apiKey } : {}) },
